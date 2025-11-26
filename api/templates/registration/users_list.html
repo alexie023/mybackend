@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Users — MyUsers{% endblock %}
+
+{% block content %}
+  <div class="top-row">
+    <h2 style="margin:0">All Users</h2>
+    <div>
+      <span style="color:var(--muted)">Logged in as <strong style="color:var(--white)">{{ current_user }}</strong></span>
+      <a class="btn ghost" style="margin-left:12px" href="{% url 'registration:logout_html' %}">Logout</a>
+    </div>
+  </div>
+
+  <div style="margin-bottom:14px">
+    <a class="btn" href="{% url 'registration:user_create_html' %}">Add New User</a>
+  </div>
+
+  <div class="cardish">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Profile</th>
+          <th>First name</th>
+          <th>Last name</th>
+          <th>Email</th>
+          <th>Gender</th>
+          <th>Date registered</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            {% if u.profile_picture %}
+              <img src="{{ u.profile_picture.url }}" alt="Profile Picture" class="profile-thumb">
+            {% else %}
+              <img src="{% static 'registration/images/profile_placeholder.svg' %}" alt="No image" class="profile-thumb">
+            {% endif %}
+          </td>
+          <td>{{ u.first_name }}</td>
+          <td>{{ u.last_name }}</td>
+          <td style="color:var(--muted)">{{ u.email }}</td>
+          <td>{{ u.gender|default:"N/A" }}</td>
+          <td>{{ u.date_registered|date:"Y-m-d H:i" }}</td>
+          <td class="action-links">
+            <a href="{% url 'registration:user_update_html' u.id %}">Edit</a>
+            <a href="{% url 'registration:user_delete_html' u.id %}">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">No users yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

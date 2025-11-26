@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Homepage — MyUsers{% endblock %}
+
+{% block content %}
+  <section class="cardish" style="text-align:center;padding:60px">
+    <h1 style="margin:0 0 12px; font-size:36px">Welcome to MyUsers</h1>
+    <p style="color:var(--muted); max-width:720px; margin:0 auto 18px">A clean, simple user registration demo — create users, upload avatars, and manage profiles.</p>
+    <div style="margin-top:18px">
+      <a class="btn" href="{% url 'registration:signup_html' %}">Create Account</a>
+      <a class="btn ghost" href="{% url 'registration:login_html' %}" style="margin-left:10px">Sign In</a>
+    </div>
+  </section>
+{% endblock %}

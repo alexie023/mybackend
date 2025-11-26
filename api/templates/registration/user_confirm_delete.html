@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Delete User — MyUsers{% endblock %}
+
+{% block content %}
+  <div class="center-box cardish" style="max-width:540px;margin:40px auto;padding:28px;text-align:center">
+    <h3 style="margin-bottom:10px">Delete User</h3>
+    <p style="color:var(--muted)">Are you sure you want to delete <strong>{{ user.first_name }} {{ user.last_name }}</strong>?</p>
+
+    <form method="post" style="margin-top:18px">
+      {% csrf_token %}
+      <button type="submit" class="btn" style="background:#ef4444">Delete</button>
+      <a href="{% url 'registration:users_html' %}" class="btn ghost" style="margin-left:8px">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

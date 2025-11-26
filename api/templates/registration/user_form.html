@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ title }} — MyUsers{% endblock %}
+
+{% block content %}
+    <div class="center-box cardish" style="max-width:680px;margin:28px auto;padding:28px">
+        <h3 style="margin:0 0 12px">{{ title }}</h3>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div>
+                    <label>First Name</label>
+                    <input type="text" name="first_name" value="{% if user %}{{ user.first_name }}{% endif %}" required>
+                </div>
+                <div>
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" value="{% if user %}{{ user.last_name }}{% endif %}" required>
+                </div>
+            </div>
+
+            <div style="margin-top:12px">
+                <label>Email</label>
+                <input type="email" name="email" value="{% if user %}{{ user.email }}{% endif %}" required>
+            </div>
+
+            <div style="margin-top:12px">
+                <label>Password</label>
+                <input type="password" name="password" {% if title == 'Add User' %}required{% endif %}>
+                {% if title == "Edit User" %}
+                    <div style="color:var(--muted);font-size:13px;margin-top:6px">Leave empty to keep existing password.</div>
+                {% endif %}
+            </div>
+
+            <div style="margin-top:12px">
+                <label>Gender</label>
+                <select name="gender">
+                    <option value="">Select gender</option>
+                    <option value="Male" {% if user and user.gender == "Male" %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if user and user.gender == "Female" %}selected{% endif %}>Female</option>
+                    <option value="Other" {% if user and user.gender == "Other" %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+
+            <div style="margin-top:12px">
+                <label>Profile Picture</label>
+                <input type="file" name="profile_picture">
+                {% if user and user.profile_picture %}
+                    <img src="{{ user.profile_picture.url }}" class="profile-thumb" style="margin-top:8px">
+                {% else %}
+                    <img src="{% static 'registration/images/profile_placeholder.svg' %}" class="profile-thumb" style="margin-top:8px">
+                {% endif %}
+            </div>
+
+            <div class="form-actions" style="margin-top:18px">
+                <a href="{% url 'registration:users_html' %}" class="btn ghost">Cancel</a>
+                <button type="submit" class="btn">Save</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

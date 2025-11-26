@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Login — MyUsers{% endblock %}
+
+{% block content %}
+    <div class="center-box cardish" style="max-width:520px;margin:46px auto;padding:34px">
+        <h2 style="margin:0 0 8px">Sign in</h2>
+        <p style="color:var(--muted);margin-bottom:18px">Sign in to manage users and profiles.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-message" style="color:#ff7b7b;margin-bottom:12px">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% if error %}
+            <div class="error-message" style="color:#ff7b7b;margin-bottom:12px">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div style="margin-bottom:12px">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div style="margin-bottom:12px">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Your password" required>
+            </div>
+            <div class="form-actions" style="margin-top:6px">
+                <button class="btn" type="submit">Log In</button>
+                <a class="btn ghost" href="{% url 'registration:signup_html' %}">Sign up</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
